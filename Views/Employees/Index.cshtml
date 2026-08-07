@@ -1,0 +1,69 @@
+@model IEnumerable<ElsewedyQRCodeApp.Models.ExternalEmployee>
+
+@{
+    ViewData["Title"] = "External Employees Directory";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+        <div>
+            <h2 class="text-danger fw-bold mb-0">ELSEWEDY ELECTRIC</h2>
+            <span class="text-muted">External Employee QR Directory</span>
+        </div>
+        <a asp-action="Create" class="btn btn-danger btn-lg shadow-sm">
+            + Create New Employee QR
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-light border text-center p-5 shadow-sm">
+            <h5 class="text-muted mb-3">No external employees registered yet.</h5>
+            <a asp-action="Create" class="btn btn-outline-danger">Generate First QR Badge</a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow border-0">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="ps-4">Full Name</th>
+                                <th>Job Title</th>
+                                <th>Country</th>
+                                <th>Primary Phone</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold">
+                                        @item.FirstName @item.MiddleName @item.LastName
+                                        <br /><small class="text-muted fw-normal">@item.Email</small>
+                                    </td>
+                                    <td><span class="badge bg-secondary">@item.JobTitle</span></td>
+                                    <td>@item.WorkCountry</td>
+                                    <td>
+                                        @if (item.PhoneNumbers.Any())
+                                        {
+                                            <span>@item.PhoneNumbers.First().PhoneNumber</span>
+                                        }
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger fw-bold">
+                                            View QR Badge
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>

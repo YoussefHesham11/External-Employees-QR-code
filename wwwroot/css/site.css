@@ -1,0 +1,148 @@
+/* Elsewedy Electric Corporate Branding */
+:root {
+    --elsewedy-red: #C00000;
+    --elsewedy-dark-red: #900000;
+    --elsewedy-dark: #1A1A1A;
+    --elsewedy-steel: #F4F6F8;
+}
+
+body {
+    background-color: var(--elsewedy-steel);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #333;
+    padding-bottom: 60px;
+}
+
+/* Header & Navigation */
+.navbar-elsewedy {
+    background-color: var(--elsewedy-dark) !important;
+    border-bottom: 4px solid var(--elsewedy-red);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* Custom Buttons */
+.btn-elsewedy {
+    background-color: var(--elsewedy-red);
+    color: white;
+    font-weight: 600;
+    border: none;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+}
+
+.btn-elsewedy:hover {
+    background-color: var(--elsewedy-dark-red);
+    color: white;
+    box-shadow: 0 4px 10px rgba(192, 0, 0, 0.25);
+    transform: translateY(-1px);
+}
+
+/* Cards & Tables */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    background: #ffffff;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(192, 0, 0, 0.03);
+}
+
+/* Authentication Pages (Login / Change Password) */
+.auth-wrap {
+    min-height: calc(100vh - 260px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    overflow: hidden;
+    animation: auth-fade-in 0.35s ease;
+}
+
+.auth-card-header {
+    background: linear-gradient(135deg, var(--elsewedy-dark) 0%, #2b2b2b 100%);
+    padding: 2.25rem 2rem 1.75rem;
+    border-bottom: 4px solid var(--elsewedy-red);
+}
+
+.auth-card-header h4 {
+    color: #ffffff !important;
+}
+
+.auth-card-header .text-danger {
+    color: #ff5555 !important;
+}
+
+.auth-logo-badge {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto;
+    border-radius: 14px;
+    background: rgba(192, 0, 0, 0.15);
+    color: var(--elsewedy-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-subtitle {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.auth-card-body {
+    background: #ffffff;
+    padding: 2rem;
+}
+
+.auth-footnote {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 0.5rem;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+@keyframes auth-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-control:focus {
+    border-color: var(--elsewedy-red);
+    box-shadow: 0 0 0 0.2rem rgba(192, 0, 0, 0.15);
+}
+
+/* Digital QR Badge Styling */
+.qr-badge-card {
+    max-width: 450px;
+    margin: 0 auto;
+    border-top: 8px solid var(--elsewedy-red);
+}
+
+.qr-image-frame {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px dashed #dde1e6;
+    display: inline-block;
+}

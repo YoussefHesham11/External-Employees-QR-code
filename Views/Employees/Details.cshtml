@@ -1,0 +1,94 @@
+@model ElsewedyQRCodeApp.Models.ExternalEmployee
+
+@{
+    ViewData["Title"] = "Digital vCard Badge";
+}
+
+<div class="container mt-2">
+    <div class="mb-4 text-center">
+        <a asp-action="Index" class="text-decoration-none text-muted fw-semibold">
+            &larr; Back to Directory
+        </a>
+    </div>
+
+    <div class="card qr-badge-card shadow-lg p-4 text-center">
+        <div class="mb-3">
+            <h6 class="text-danger fw-bold tracking-wider mb-0">ELSEWEDY ELECTRIC</h6>
+            <small class="text-muted text-uppercase" style="font-size: 0.75rem;">External Contractor / Partner Badge</small>
+        </div>
+
+        <h3 class="fw-bold mb-1">@Model.FirstName @Model.MiddleName @Model.LastName</h3>
+        <p class="badge bg-dark text-white px-3 py-2 mb-1" style="font-size: 0.85rem;">@Model.JobTitle</p>
+        <p class="text-muted small mb-4"><i class="bi bi-geo-alt"></i> @Model.WorkCountry &bull; @Model.CompanyAddress</p>
+
+        <!-- QR Code Frame -->
+        <div class="my-3">
+            <div class="qr-image-frame shadow-sm">
+                @if (ViewBag.QrCodeImage != null)
+                {
+                    <img src="@ViewBag.QrCodeImage" alt="vCard QR Code for @Model.FirstName" class="img-fluid" style="max-width: 240px;" />
+                }
+                else
+                {
+                    <div class="p-5 text-muted">QR Code Generation Failed</div>
+                }
+            </div>
+            <div class="mt-2">
+                <span class="badge bg-light text-dark border">Scan with camera to save contact</span>
+            </div>
+        </div>
+
+        <hr class="my-4 text-muted opacity-25" />
+
+        <!-- Contact Information Details -->
+        <div class="text-start mb-4 px-2">
+            <h6 class="fw-bold text-muted text-uppercase mb-3" style="font-size: 0.75rem;">Registered Contact Data</h6>
+            
+            <div class="mb-2">
+                <small class="text-muted d-block">Email Address:</small>
+                <span class="fw-semibold text-dark">@Model.Email</span>
+            </div>
+
+            @if (Model.PhoneNumbers != null && Model.PhoneNumbers.Any())
+            {
+                <div class="mb-2 mt-3">
+                    <small class="text-muted d-block">Phone Numbers:</small>
+                    @foreach (var phone in Model.PhoneNumbers)
+                    {
+                        <div class="d-flex justify-content-between border-bottom py-1">
+                            <span class="text-muted small">@phone.Label:</span>
+                            <span class="fw-bold font-monospace">@phone.PhoneNumber</span>
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (Model.ContactLinks != null && Model.ContactLinks.Any())
+            {
+                <div class="mb-2 mt-3">
+                    <small class="text-muted d-block">Professional Links / IDs:</small>
+                    @foreach (var link in Model.ContactLinks)
+                    {
+                        <div class="d-flex justify-content-between border-bottom py-1 text-truncate">
+                            <span class="text-muted small me-2">@link.Platform:</span>
+                            <a href="@link.UrlOrValue" target="_blank" class="text-danger small text-decoration-none text-truncate" style="max-width: 200px;">
+                                @link.UrlOrValue
+                            </a>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- Action Buttons (Hidden when printing) -->
+        <div class="d-grid gap-2 d-print-none mt-2">
+            <button onclick="window.print()" class="btn btn-elsewedy shadow-sm">
+                Print Badge / Save as PDF
+            </button>
+            <div class="d-flex gap-2 mt-1">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary w-50">Edit Data</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger w-50">Delete</a>
+            </div>
+        </div>
+    </div>
+</div>

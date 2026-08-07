@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Elsewedy Electric QR Portal</title>
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" asp-append-version="true" />
+    <link rel="icon" type="image/png" sizes="16x16" href="~/favicon-16x16.png" asp-append-version="true" />
+    <link rel="icon" type="image/png" sizes="32x32" href="~/favicon-32x32.png" asp-append-version="true" />
+    <link rel="apple-touch-icon" sizes="180x180" href="~/apple-touch-icon.png" asp-append-version="true" />
+    <link rel="manifest" href="~/site.webmanifest" asp-append-version="true" />
+    <meta name="theme-color" content="#1A1A1A" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark navbar-elsewedy py-3 mb-4">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Employees" asp-action="Index">
+                    <span class="text-danger fw-black me-1">ELSEWEDY</span>
+                    <span class="text-white fw-light">ELECTRIC</span>
+                    <span class="badge bg-danger ms-2 font-monospace" style="font-size: 0.7rem;">vCard QR</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <ul class="navbar-nav flex-grow-1 ms-4">
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold" asp-controller="Employees" asp-action="Index">Employee Directory</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-light opacity-75" asp-controller="Employees" asp-action="Create">+ Generate New QR</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav align-items-sm-center">
+                            <li class="nav-item d-flex align-items-center me-sm-3 mb-2 mb-sm-0">
+                                <span class="badge bg-danger me-2">@(User.IsInRole("Admin") ? "Admin" : "Employee")</span>
+                                <span class="text-light small text-truncate" style="max-width: 220px;">@User.Identity!.Name</span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-light opacity-75" asp-controller="Account" asp-action="ChangePassword">Change Password</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold" asp-controller="Account" asp-action="Logout">Log Out</a>
+                            </li>
+                        </ul>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer text-muted text-center py-4 mt-5 border-top">
+        <div class="container small">
+            &copy; @DateTime.Now.Year - <strong>Elsewedy Electric</strong> External Employee Portal — Integrated Power & Infrastructure Solutions
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

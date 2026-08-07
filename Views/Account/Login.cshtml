@@ -1,0 +1,71 @@
+@model ElsewedyQRCodeApp.Models.LoginViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Corporate Portal Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="auth-wrap">
+    <div class="auth-card card shadow-lg border-0">
+        <div class="auth-card-header text-center">
+            <div class="auth-logo-badge mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h4 class="text-danger fw-bold mb-0">ELSEWEDY ELECTRIC</h4>
+            <small class="text-uppercase auth-subtitle">vCard QR Portal Authentication</small>
+        </div>
+
+        <div class="auth-card-body">
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger d-flex align-items-center gap-2 py-2 px-3 small border-0 shadow-sm mb-3" role="alert">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span>@ViewBag.Error</span>
+                </div>
+            }
+
+            <form asp-controller="Account" asp-action="Login" method="post" novalidate>
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Username" class="form-label small fw-bold text-dark"></label>
+                    <input asp-for="Username" class="form-control form-control-lg fs-6" placeholder="you@elsewedy.com" autofocus autocomplete="username" />
+                    <span asp-validation-for="Username" class="text-danger small"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label small fw-bold text-dark"></label>
+                    <div class="input-group">
+                        <input asp-for="Password" id="passwordInput" class="form-control form-control-lg fs-6" placeholder="Enter your password" autocomplete="current-password" />
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword" tabindex="-1" aria-label="Show password">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-elsewedy btn-lg fs-6 py-2 shadow-sm fw-bold">
+                        Sign In to Directory
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="text-center mt-3 auth-footnote">
+            New here? <a asp-controller="Account" asp-action="Register" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="fw-semibold">Create an account</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('togglePassword').addEventListener('click', function () {
+            const input = document.getElementById('passwordInput');
+            const showing = input.type === 'text';
+            input.type = showing ? 'password' : 'text';
+            this.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+        });
+    </script>
+}

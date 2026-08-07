@@ -1,0 +1,197 @@
+@model ElsewedyQRCodeApp.Models.ExternalEmployee
+
+@{
+    ViewData["Title"] = "Edit Employee QR Profile";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0">Elsewedy Electric - External Employee Portal</h3>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Edit" asp-route-id="@Model.Id" method="post" id="employeeForm">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="OwnerUsername" />
+
+                <h5 class="text-secondary border-bottom pb-2">1. Personal Information</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label asp-for="FirstName" class="form-label"></label> <span class="text-danger">*</span>
+                        <input asp-for="FirstName" class="form-control" placeholder="e.g. Ahmed" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="MiddleName" class="form-label"></label>
+                        <input asp-for="MiddleName" class="form-control" placeholder="Optional" />
+                        <span asp-validation-for="MiddleName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="LastName" class="form-label"></label> <span class="text-danger">*</span>
+                        <input asp-for="LastName" class="form-control" placeholder="e.g. Hassan" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label"></label> <span class="text-danger">*</span>
+                        <input asp-for="Email" class="form-control" placeholder="name@domain.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="JobTitle" class="form-label"></label> <span class="text-danger">*</span>
+                        <input asp-for="JobTitle" class="form-control" placeholder="e.g. Senior High-Voltage Consultant" />
+                        <span asp-validation-for="JobTitle" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <h5 class="text-secondary border-bottom pb-2">2. Work Location</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label asp-for="WorkCountry" class="form-label"></label> <span class="text-danger">*</span>
+                        <input asp-for="WorkCountry" class="form-control" placeholder="e.g. Egypt or Germany" />
+                        <span asp-validation-for="WorkCountry" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-8">
+                        <label asp-for="CompanyAddress" class="form-label"></label> <span class="text-danger">*</span>
+                        <input asp-for="CompanyAddress" class="form-control" placeholder="e.g. Plot 27, 1st District, 5th Settlement, New Cairo" />
+                        <span asp-validation-for="CompanyAddress" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <h5 class="text-secondary border-bottom pb-2">3. Phone Numbers (Obligatory - Must start with +CountryCode)</h5>
+                <div id="phoneContainer" class="mb-3">
+                    @for (int i = 0; i < Model.PhoneNumbers.Count; i++)
+                    {
+                        <div class="row g-2 mb-2 phone-row">
+                            <input type="hidden" name="PhoneNumbers[@i].Id" value="@Model.PhoneNumbers[i].Id" />
+                            <div class="col-md-3">
+                                <select name="PhoneNumbers[@i].Label" class="form-select">
+                                    <option value="Mobile" selected="@(Model.PhoneNumbers[i].Label == "Mobile")">Mobile</option>
+                                    <option value="WhatsApp" selected="@(Model.PhoneNumbers[i].Label == "WhatsApp")">WhatsApp</option>
+                                    <option value="Work" selected="@(Model.PhoneNumbers[i].Label == "Work")">Work</option>
+                                </select>
+                            </div>
+                            <div class="col-md-7">
+                                <input name="PhoneNumbers[@i].PhoneNumber" class="form-control" value="@Model.PhoneNumbers[i].PhoneNumber" placeholder="+201001234567 or +49151123456" required />
+                            </div>
+                            <div class="col-md-2">
+                                <button type="button" class="btn btn-outline-danger w-100 remove-phone">Remove</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <button type="button" id="addPhoneBtn" class="btn btn-sm btn-outline-secondary mb-4">+ Add Another Phone Number</button>
+
+                <h5 class="text-secondary border-bottom pb-2">4. Professional Links (Optional - LinkedIn, Fax, Work Tel, etc.)</h5>
+                <div id="linksContainer" class="mb-3">
+                    @for (int i = 0; i < Model.ContactLinks.Count; i++)
+                    {
+                        <div class="row g-2 mb-2 link-row">
+                            <input type="hidden" name="ContactLinks[@i].Id" value="@Model.ContactLinks[i].Id" />
+                            <div class="col-md-3">
+                                <select name="ContactLinks[@i].Platform" class="form-select">
+                                    <option value="LinkedIn" selected="@(Model.ContactLinks[i].Platform == "LinkedIn")">LinkedIn</option>
+                                    <option value="Fax" selected="@(Model.ContactLinks[i].Platform == "Fax")">Fax</option>
+                                    <option value="Work Tel" selected="@(Model.ContactLinks[i].Platform == "Work Tel")">Work Tel</option>
+                                    <option value="Website" selected="@(Model.ContactLinks[i].Platform == "Website")">Website</option>
+                                    <option value="GitHub" selected="@(Model.ContactLinks[i].Platform == "GitHub")">GitHub</option>
+                                    <option value="X / Twitter" selected="@(Model.ContactLinks[i].Platform == "X / Twitter")">X / Twitter</option>
+                                </select>
+                            </div>
+                            <div class="col-md-7">
+                                <input name="ContactLinks[@i].UrlOrValue" class="form-control" value="@Model.ContactLinks[i].UrlOrValue" placeholder="URL or Number (e.g. +20227581234 for Fax)" />
+                            </div>
+                            <div class="col-md-2">
+                                <button type="button" class="btn btn-outline-danger w-100 remove-link">Remove</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <button type="button" id="addLinkBtn" class="btn btn-sm btn-outline-secondary mb-4">+ Add Professional Link / Contact</button>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-danger btn-lg">Save Changes</button>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        let phoneIndex = @Model.PhoneNumbers.Count;
+        let linkIndex = @Model.ContactLinks.Count;
+
+        document.getElementById('addPhoneBtn').addEventListener('click', function () {
+            const container = document.getElementById('phoneContainer');
+            const row = document.createElement('div');
+            row.className = 'row g-2 mb-2 phone-row';
+            row.innerHTML = `
+                <div class="col-md-3">
+                    <select name="PhoneNumbers[${phoneIndex}].Label" class="form-select">
+                        <option value="Mobile">Mobile</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Work">Work</option>
+                    </select>
+                </div>
+                <div class="col-md-7">
+                    <input name="PhoneNumbers[${phoneIndex}].PhoneNumber" class="form-control" placeholder="+20... or +49..." required />
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-outline-danger w-100 remove-phone">Remove</button>
+                </div>
+            `;
+            container.appendChild(row);
+            phoneIndex++;
+            updateRemoveButtons();
+        });
+
+        document.getElementById('addLinkBtn').addEventListener('click', function () {
+            const container = document.getElementById('linksContainer');
+            const row = document.createElement('div');
+            row.className = 'row g-2 mb-2 link-row';
+            row.innerHTML = `
+                <div class="col-md-3">
+                    <select name="ContactLinks[${linkIndex}].Platform" class="form-select">
+                        <option value="LinkedIn">LinkedIn</option>
+                        <option value="Fax">Fax</option>
+                        <option value="Work Tel">Work Tel</option>
+                        <option value="Website">Website</option>
+                        <option value="GitHub">GitHub</option>
+                        <option value="X / Twitter">X / Twitter</option>
+                    </select>
+                </div>
+                <div class="col-md-7">
+                    <input name="ContactLinks[${linkIndex}].UrlOrValue" class="form-control" placeholder="URL or Number (e.g. +20227581234 for Fax)" />
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-outline-danger w-100 remove-link">Remove</button>
+                </div>
+            `;
+            container.appendChild(row);
+            linkIndex++;
+        });
+
+        document.addEventListener('click', function (e) {
+            if (e.target.classList.contains('remove-phone')) {
+                e.target.closest('.phone-row').remove();
+                updateRemoveButtons();
+            }
+            if (e.target.classList.contains('remove-link')) {
+                e.target.closest('.link-row').remove();
+            }
+        });
+
+        function updateRemoveButtons() {
+            const rows = document.querySelectorAll('.phone-row');
+            rows.forEach((row, idx) => {
+                const btn = row.querySelector('.remove-phone');
+                btn.disabled = (rows.length === 1); // Enforces at least 1 obligatory phone
+            });
+        }
+
+        updateRemoveButtons();
+    </script>
+}
